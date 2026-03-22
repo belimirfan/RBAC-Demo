@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+
+    <h2>RBAC Dashboard</h2>
+
+    <button onclick="admin()">Admin Panel</button>
+    <button onclick="editor()">Editor Panel</button>
+    <button onclick="profile()">User Profile</button>
+
+    <p id="result"></p>
+
+    <script>
+
+        const token = localStorage.getItem("token")
+
+        async function admin() {
+
+            let res = await fetch("/api/admin", {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            })
+
+            let data = await res.json()
+
+            document.getElementById("result").innerText = JSON.stringify(data)
+
+        }
+
+        async function editor() {
+
+            let res = await fetch("/api/edit", {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            })
+
+            let data = await res.json()
+
+            document.getElementById("result").innerText = JSON.stringify(data)
+
+        }
+
+        async function profile() {
+
+            let res = await fetch("/api/profile", {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            })
+
+            let data = await res.json()
+
+            document.getElementById("result").innerText = JSON.stringify(data)
+
+        }
+
+    </script>
+
+</body>
+
+</html>
